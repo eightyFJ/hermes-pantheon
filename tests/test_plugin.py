@@ -72,7 +72,7 @@ def test_register_wires_hooks_command_tool_and_cli():
     assert set(ctx.hooks) == set(pantheon.HOOKS)
     assert set(ctx.commands) == {"summon"}
     assert set(ctx.tools) == {"set_tab_title"}
-    assert set(ctx.cli) == {"pantheon"}
+    assert set(ctx.cli) == {"tab-pantheon"}
 
 
 def test_a_full_turn_with_an_approval():
@@ -195,7 +195,7 @@ def test_naming_tool_is_hidden_unless_enabled():
 def test_cli_command_is_the_cli_module():
     from pantheon import cli
 
-    assert plugin().cli["pantheon"] == (cli.setup, cli.run)
+    assert plugin().cli["tab-pantheon"] == (cli.setup, cli.run)
 
 
 def test_stored_title_reads_the_session_store(monkeypatch):

@@ -1,4 +1,4 @@
-"""Animate frames in this process's own console title (used by ``hermes pantheon preview``)."""
+"""Animate frames in this process's own console title (used by ``hermes tab-pantheon preview``)."""
 
 from __future__ import annotations
 

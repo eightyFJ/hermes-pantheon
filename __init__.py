@@ -136,11 +136,11 @@ def register(ctx: Any) -> None:
     ctx.register_command("summon", handler=pantheon.summon, description="Choose the god in your tab", args_hint="[god]")
     ctx.register_tool(
         name="set_tab_title",
-        toolset="pantheon",
+        toolset="tab-pantheon",
         schema=TITLE_TOOL_SCHEMA,
         handler=pantheon.set_tab_title,
         description=TITLE_TOOL_SCHEMA["description"],
         emoji="🔨",
         check_fn=lambda: ctx.get_config("naming_tool", default=False) is True,
     )
-    ctx.register_cli_command("pantheon", help="List and preview the gods", setup_fn=cli.setup, handler_fn=cli.run)
+    ctx.register_cli_command("tab-pantheon", help="List and preview the gods", setup_fn=cli.setup, handler_fn=cli.run)

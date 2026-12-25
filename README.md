@@ -1,4 +1,4 @@
-# Pantheon
+# Tab Pantheon
 
 A Hermes Agent plugin that puts a small Greek god in your terminal tab, showing what Hermes is doing.
 
@@ -15,7 +15,7 @@ working, finished, or stuck waiting for you.
 
 ## The pantheon
 
-23 gods. `/summon <name>` picks one; `hermes pantheon list` shows them all.
+23 gods. `/summon <name>` picks one; `hermes tab-pantheon list` shows them all.
 
 | God | Working | Waiting | Idle |
 |---|---|---|---|
@@ -49,8 +49,9 @@ The tab shows the session's title after the god: Hermes's automatic title, or yo
 
 - Hermes Agent 0.23.3 or later.
 - The animated tab and status bar need a Hermes chat that renders plugin terminal events
-  (`plugin.<id>.terminal`). That support is proposed upstream; see [Status](#status). Without
-  it, `hermes pantheon preview` still shows every god in your tab, and the plugin does nothing
+  (`plugin.<id>.terminal`). That support is proposed in
+  [hermes-agent#159956](https://github.com/NousResearch/hermes-agent/pull/159956); see [Status](#status). Without
+  it, `hermes tab-pantheon preview` still shows every god in your tab, and the plugin does nothing
   else.
 - Tested on Windows 11 in Windows Terminal. Any terminal that honours title escape sequences
   should work.
@@ -59,10 +60,13 @@ The tab shows the session's title after the god: Hermes's automatic title, or yo
 
 ```
 hermes plugins install https://github.com/eightyFJ/hermes-pantheon
-hermes plugins enable pantheon
+hermes plugins enable tab-pantheon
 ```
 
 Enabling reloads plugins in a running gateway, so no restart is needed.
+
+The plugin's id is `tab-pantheon`. It is unrelated to the `pantheon` and `hermes-pantheon` plugins in
+the Hermes catalog.
 
 ## Commands
 
@@ -70,12 +74,12 @@ Enabling reloads plugins in a running gateway, so no restart is needed.
 |---|---|---|
 | In a chat | `/summon` | Lists the gods and marks the current one |
 | In a chat | `/summon <god>` | Switches this chat to that god and makes it your default |
-| Terminal | `hermes pantheon list` | Prints every god's frames |
-| Terminal | `hermes pantheon preview [god] [--seconds N]` | Animates the gods in this tab's title, then restores it |
+| Terminal | `hermes tab-pantheon list` | Prints every god's frames |
+| Terminal | `hermes tab-pantheon preview [god] [--seconds N]` | Animates the gods in this tab's title, then restores it |
 
 ## Settings
 
-Under `plugins.entries.pantheon.settings` in `config.yaml`:
+Under `plugins.entries.tab-pantheon.settings` in `config.yaml`:
 
 | Key | Default | Meaning |
 |---|---|---|
@@ -90,7 +94,7 @@ tab's title itself. Pantheon is the gateway half:
 1. Hooks follow each session's state: `pre_llm_call` (working), `on_human_input_request` and
    `on_human_input_resolved` (waiting on you), `on_session_end` (idle, including interrupted turns),
    and `on_session_finalize` (the session closed).
-2. On every change, and only then, it sends one `plugin.pantheon.terminal` event to the
+2. On every change, and only then, it sends one `plugin.tab-pantheon.terminal` event to the
    session's viewers. The event carries the god's frames and timing, the session title, a short
    status and a tone (`strong`, `warn` or `dim`). When the session closes it sends `{"clear": true}`.
 3. The chat animates the frames in the tab title, shows the status in the status bar with the
@@ -110,9 +114,9 @@ tab's title itself. Pantheon is the gateway half:
 
 ## Status
 
-- The plugin works today with `hermes pantheon preview`.
-- Rendering in the chat needs a Hermes change, which is being proposed to
-  [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent). The change adds
+- The plugin works today with `hermes tab-pantheon preview`.
+- Rendering in the chat needs a Hermes change, proposed in
+  [hermes-agent#159956](https://github.com/NousResearch/hermes-agent/pull/159956). The change adds
   `plugin.<id>.terminal` support to the classic CLI: a tab title, a `plugins` status-bar field
   and a restore on exit.
 - The TUI and the Desktop app don't render it yet.

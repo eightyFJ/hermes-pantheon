@@ -1,4 +1,4 @@
-"""``hermes pantheon list`` and ``hermes pantheon preview``."""
+"""``hermes tab-pantheon list`` and ``hermes tab-pantheon preview``."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ def list_gods() -> str:
     for god in PANTHEON.values():
         acts = "  ".join(f"{state}: {' '.join(god.act(state).frames)}" for state in STATES)
         lines.append(f"{god.key:<11} {god.name}, {god.epithet}\n            {acts}")
-    lines.append("\nPreview one in this tab: hermes pantheon preview <name>")
+    lines.append("\nPreview one in this tab: hermes tab-pantheon preview <name>")
     return "\n".join(lines)
 
 
